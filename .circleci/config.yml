@@ -3,10 +3,9 @@ jobs:
   build:
     machine: true
     parallelism: 30
-    resource_class: logan/runner-provisioner-test
+    resource_class: logan/mro_medium
     steps:
-      - run: sleep 120
-      - run: echo IT WORKS!
+      - run: docker --version
 workflows:
   build-workflow:
     jobs:
