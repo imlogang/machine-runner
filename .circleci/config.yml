@@ -1,11 +1,17 @@
 version: 2.1
 jobs:
-  build:
+  medium:
     machine: true
     resource_class: logan/mro_medium
+    steps:
+      - run: docker --version
+  large:
+    machine: true
+    resource_class: logan/mro_large
     steps:
       - run: docker --version
 workflows:
   build-workflow:
     jobs:
-      - build
+      - medium
+      - large
